@@ -1,0 +1,51 @@
+"use client";
+
+import { Button } from "@/app/_components/ui/button";
+import { loadStripe } from "@stripe/stripe-js";
+import { useEffect, useRef, useState } from "react";
+import { createStripeCheckout } from "../_actions/create-stripe-checkout";
+
+const AcquirePlanButton = () => {
+  const [isLoading, setIsLoading] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const checkoutRef = useRef<{ destroy: () => void } | null>(null);
+
+  useEffect(() => {
+    return () => {
+      checkoutRef.current?.destroy();
+    };
+  }, []);
+
+  const handleAcquirePlanClick = async () => {
+    const publishableKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
+    if (!publishableKey) {
+      throw new Error("Stripe publishable key not found");
+    }
+    setIsLoading(true);
+    const { clientSecret } = await createStripeCheckout();
+    const stripe = await loadStripe(publishableKey);
+    if (!stripe || !containerRef.current) {
+      throw new Error("Stripe not found");
+    }
+    checkoutRef.current?.destroy();
+    const checkout = await stripe.createEmbeddedCheckoutPage({ clientSecret });
+    checkoutRef.current = checkout;
+    checkout.mount(containerRef.current);
+    setIsLoading(false);
+  };
+
+  return (
+    <div className="space-y-4">
+      <Button
+        className="w-full rounded-full font-bold"
+        onClick={handleAcquirePlanClick}
+        disabled={isLoading}
+      >
+        {isLoading ? "Carregando..." : "Adquirir plano"}
+      </Button>
+      <div ref={containerRef} />
+    </div>
+  );
+};
+
+export default AcquirePlanButton;
