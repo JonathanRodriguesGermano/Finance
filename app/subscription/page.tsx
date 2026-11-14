@@ -3,9 +3,14 @@ import Navbar from "../_components/navbar";
 import { Card, CardContent, CardHeader } from "../_components/ui/card";
 import { requireAuth } from "../_lib/auth";
 import AcquirePlanButton from "./_components/acquire-plan-button";
+import { clerkClient } from "@clerk/nextjs/server";
+import { Badge } from "../_components/ui/badge";
 
 const SubscriptionPage = async () => {
-  await requireAuth();
+  const userId = await requireAuth();
+  const client = await clerkClient();
+  const user = await client.users.getUser(userId);
+  const hasPremiumPlan = user.publicMetadata.subscriptionPlan == "premium";
   return (
     <>
       <Navbar />
@@ -37,7 +42,12 @@ const SubscriptionPage = async () => {
           </Card>
 
           <Card className="w-[450px]">
-            <CardHeader className="border-b border-solid py-8">
+            <CardHeader className="relative border-b border-solid py-8">
+              {hasPremiumPlan && (
+                <Badge className="absolute top-12 left-4 bg-primary/10 text-primary">
+                  Ativo
+                </Badge>
+              )}
               <h2 className="text-center text-2xl font-semibold">
                 Plano Premium
               </h2>

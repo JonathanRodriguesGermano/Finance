@@ -4,8 +4,11 @@ import { Button } from "@/app/_components/ui/button";
 import { loadStripe } from "@stripe/stripe-js";
 import { useEffect, useRef, useState } from "react";
 import { createStripeCheckout } from "../_actions/create-stripe-checkout";
+import { useUser } from "@clerk/nextjs";
+import Link from "next/link";
 
 const AcquirePlanButton = () => {
+  const { user } = useUser();
   const [isLoading, setIsLoading] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const checkoutRef = useRef<{ destroy: () => void } | null>(null);
@@ -34,6 +37,18 @@ const AcquirePlanButton = () => {
     setIsLoading(false);
   };
 
+  const hasPremiumPlan = user?.publicMetadata.subscriptionPlan == "premium";
+  if (hasPremiumPlan) {
+    return (
+      <Button className="w-full rounded-full font-bold" variant="link">
+        <Link
+          href={`${process.env.NEXT_PUBLIC_STRIPE_CUSTOMER_PORTAL_URL as string}?prefilled_email=${user.emailAddresses[0].emailAddress}`}
+        >
+          Gerenciar plano
+        </Link>
+      </Button>
+    );
+  }
   return (
     <div className="space-y-4">
       <Button
