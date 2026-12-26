@@ -3,7 +3,7 @@ import Navbar from "../_components/navbar";
 import SummaryCards from "./_components/summary-cards";
 import TimeSelect from "./_components/time-select";
 import { format, isMatch } from "date-fns";
-import { requireAuth } from "../_lib/auth";
+import { getUserSession, requireAuth } from "../_lib/auth";
 import TransactionsPieChart from "./_components/transactions-pie-chart";
 import { getDashboard } from "../_data/get-dashboard";
 import ExpensesPerCategory from "./_components/expenses-per-category";
@@ -29,6 +29,7 @@ const Home = async ({ searchParams }: HomeProps) => {
   }
   const dashboard = await getDashboard(month);
   const userCanAddTransaction = await canUserAddTransaction();
+  const isPremium = await getUserSession();
   return (
     <>
       <Navbar />
@@ -37,7 +38,7 @@ const Home = async ({ searchParams }: HomeProps) => {
           <h1 className="text-2xl font-bold">Dashboard</h1>
         </div>
         <div className="flex items-center gap-3">
-          <AiReportButton month={month} />
+          <AiReportButton month={month} hasPremiumPlan={isPremium.isPremium} />
           <TimeSelect />
         </div>
         <div className="grid h-full grid-cols-[2fr_1fr] gap-6 overflow-hidden">

@@ -4,6 +4,23 @@ import { UserButton } from "@clerk/nextjs";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useSyncExternalStore } from "react";
+
+const subscribe = () => () => {};
+
+const ClerkUserButton = () => {
+  const isClient = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
+
+  if (!isClient) {
+    return <div className="h-8 w-24 rounded-full bg-muted" aria-hidden />;
+  }
+
+  return <UserButton showName />;
+};
 
 const Navbar = () => {
   const pathname = usePathname();
@@ -44,7 +61,7 @@ const Navbar = () => {
         </Link>
       </div>
       {/* DIREITA */}
-      <UserButton showName />
+      <ClerkUserButton />
     </nav>
   );
 };
