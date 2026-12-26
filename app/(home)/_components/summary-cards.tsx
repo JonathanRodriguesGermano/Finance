@@ -15,6 +15,7 @@ interface SummaryCards {
   expensesTotal: number;
   otherTotal: number;
   userId: string;
+  userCanAddTransaction?: boolean;
 }
 
 const SummaryCards = async ({
@@ -23,6 +24,7 @@ const SummaryCards = async ({
   expensesTotal,
   investmentsTotal,
   otherTotal,
+  userCanAddTransaction,
 }: SummaryCards) => {
   return (
     <div className="space-y-6">
@@ -33,6 +35,7 @@ const SummaryCards = async ({
         title="Saldo"
         amount={balance}
         size="large"
+        userCanAddTransaction={userCanAddTransaction}
       />
 
       {/* OUTROS CARDS */}
