@@ -1,3 +1,5 @@
+"use client";
+
 import {
   AlertDialog,
   AlertDialogAction,
@@ -10,16 +12,19 @@ import {
   AlertDialogTrigger,
 } from "@/app/_components/ui/alert-dialog";
 import { Button } from "@/app/_components/ui/button";
+import { cn } from "cn";
 import { TrashIcon } from "lucide-react";
 import { deleteTransaction } from "../_actions/delete-transaction";
 import { toast } from "sonner";
 
 interface DeleteTransactionButtonProps {
   transactionId: string;
+  className?: string;
 }
 
 const DeleteTransactionButton = ({
   transactionId,
+  className,
 }: DeleteTransactionButtonProps) => {
   const handleConfirmDeleteClick = async () => {
     try {
@@ -33,7 +38,12 @@ const DeleteTransactionButton = ({
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-        <Button variant="ghost" size="icon" className="text-muted-foreground">
+        <Button
+          variant="ghost"
+          size="icon"
+          className={cn("text-muted-foreground", className)}
+          aria-label="Excluir transação"
+        >
           <TrashIcon />
         </Button>
       </AlertDialogTrigger>

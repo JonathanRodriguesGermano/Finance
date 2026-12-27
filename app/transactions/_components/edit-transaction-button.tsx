@@ -3,14 +3,19 @@
 import { Button } from "@/app/_components/ui/button";
 import UpsertTransactionDialog from "@/app/_components/upsert-transaction-dialog";
 import { TransactionDto } from "@/app/_data/transaction-dto";
+import { cn } from "cn";
 import { PencilIcon } from "lucide-react";
 import { useState } from "react";
 
 interface EditTransactionButtonProps {
   transaction: TransactionDto;
+  className?: string;
 }
 
-const EditTransactionButton = ({ transaction }: EditTransactionButtonProps) => {
+const EditTransactionButton = ({
+  transaction,
+  className,
+}: EditTransactionButtonProps) => {
   const [dialogIsOpen, setDialogIsOpen] = useState(false);
 
   return (
@@ -18,7 +23,8 @@ const EditTransactionButton = ({ transaction }: EditTransactionButtonProps) => {
       <Button
         variant="ghost"
         size="icon"
-        className="text-muted-foreground"
+        className={cn("text-muted-foreground", className)}
+        aria-label={`Editar ${transaction.name}`}
         onClick={() => setDialogIsOpen(true)}
       >
         <PencilIcon />
