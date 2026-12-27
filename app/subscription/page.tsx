@@ -1,19 +1,15 @@
 import { CheckIcon, XIcon } from "lucide-react";
 import Navbar from "../_components/navbar";
 import { Card, CardContent, CardHeader } from "../_components/ui/card";
-import { requireAuth } from "../_lib/auth";
+import { getUserSession } from "../_lib/auth";
 import AcquirePlanButton from "./_components/acquire-plan-button";
-import { clerkClient } from "@clerk/nextjs/server";
 import { Badge } from "../_components/ui/badge";
 import { getCurrentMonthTransactions } from "../_data/get-current-month-transactions";
 
 const SubscriptionPage = async () => {
-  const userId = await requireAuth();
-
-  const client = await clerkClient();
-  const user = await client.users.getUser(userId);
+  const { isPremium } = await getUserSession();
   const currentMonthTransactions = await getCurrentMonthTransactions();
-  const hasPremiumPlan = user.publicMetadata.subscriptionPlan == "premium";
+  const hasPremiumPlan = isPremium;
   return (
     <>
       <Navbar />
