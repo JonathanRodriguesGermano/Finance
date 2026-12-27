@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import Navbar from "../_components/navbar";
+import AppShell from "../_components/app-shell";
 import SummaryCards from "./_components/summary-cards";
 import TimeSelect from "./_components/time-select";
 import { format, isMatch } from "date-fns";
@@ -31,8 +31,7 @@ const Home = async ({ searchParams }: HomeProps) => {
   const userCanAddTransaction = await canUserAddTransaction();
   const isPremium = await getUserSession();
   return (
-    <>
-      <Navbar />
+    <AppShell>
       <div className="flex h-full flex-col space-y-6 overflow-hidden p-6">
         <div className="flex justify-between">
           <h1 className="text-2xl font-bold">Dashboard</h1>
@@ -59,7 +58,7 @@ const Home = async ({ searchParams }: HomeProps) => {
           <LastTransactions lastTransactions={dashboard.lastTransactions} />
         </div>
       </div>
-    </>
+    </AppShell>
   );
 };
 

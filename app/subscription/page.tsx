@@ -1,5 +1,5 @@
 import { CheckIcon, XIcon } from "lucide-react";
-import Navbar from "../_components/navbar";
+import AppShell from "../_components/app-shell";
 import { Card, CardContent, CardHeader } from "../_components/ui/card";
 import { getUserSession } from "../_lib/auth";
 import AcquirePlanButton from "./_components/acquire-plan-button";
@@ -11,8 +11,7 @@ const SubscriptionPage = async () => {
   const currentMonthTransactions = await getCurrentMonthTransactions();
   const hasPremiumPlan = isPremium;
   return (
-    <>
-      <Navbar />
+    <AppShell>
       <div className="space-y-6 p-6">
         <h1 className="text-2xl font-bold">Assinatura</h1>
 
@@ -72,7 +71,7 @@ const SubscriptionPage = async () => {
           </Card>
         </div>
       </div>
-    </>
+    </AppShell>
   );
 };
 

@@ -2,7 +2,7 @@ import { db } from "../_lib/prisma";
 import { DataTable } from "../_components/ui/data-table";
 import { transactionColumns } from "./_columns";
 import AddTransactionButton from "../_components/add-transaction-button";
-import Navbar from "../_components/navbar";
+import AppShell from "../_components/app-shell";
 import { requireAuth } from "../_lib/auth";
 import { toTransactionDtos } from "@/app/_data/transaction-dto";
 import { ScrollArea } from "../_components/ui/scroll-area";
@@ -24,8 +24,7 @@ const TransactionsPage = async () => {
 
   const userCanAddTransaction = await canUserAddTransaction();
   return (
-    <>
-      <Navbar />
+    <AppShell>
       <div className="flex flex-col space-y-6 overflow-hidden p-6">
         {/* TÍTULO E BOTÃO */}
         <div className="flex w-full items-center justify-between">
@@ -36,7 +35,7 @@ const TransactionsPage = async () => {
           <DataTable columns={transactionColumns} data={transactions} />
         </ScrollArea>
       </div>
-    </>
+    </AppShell>
   );
 };
 

@@ -187,8 +187,10 @@
     padding-bottom: var(--safe-bottom);
   }
 
-  .pb-bottom-nav {
-    padding-bottom: calc(var(--bottom-nav-height) + var(--safe-bottom));
+  @media (max-width: 767px) {
+    .pb-bottom-nav {
+      padding-bottom: calc(var(--bottom-nav-height) + var(--safe-bottom));
+    }
   }
 }
 
