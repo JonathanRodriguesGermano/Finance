@@ -11,6 +11,7 @@ import ExpensesPerCategory from "./_components/expenses-per-category";
 import LastTransactions from "./_components/last-transactions";
 import { canUserAddTransaction } from "../_data/can-user-add-transaction";
 import AiReportButton from "./_components/ai-report-button";
+import DashboardGreeting from "./_components/dashboard-greeting";
 
 interface HomeProps {
   searchParams: Promise<{
@@ -18,8 +19,18 @@ interface HomeProps {
   }>;
 }
 
+const getSaoPauloHour = () => {
+  const hour = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Sao_Paulo",
+    hour: "numeric",
+    hourCycle: "h23",
+  }).format(new Date());
+
+  return Number(hour);
+};
+
 const getDayPeriodGreeting = () => {
-  const hour = new Date().getHours();
+  const hour = getSaoPauloHour();
 
   if (hour < 12) {
     return "Bom dia";
@@ -59,9 +70,7 @@ const Home = async ({ searchParams }: HomeProps) => {
       <div className="page-gutter mx-auto flex w-full max-w-7xl flex-col gap-8 py-6 md:gap-10 md:py-8">
         <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="min-w-0 space-y-1">
-            <p className="text-sm text-muted-foreground">
-              {getDayPeriodGreeting()}
-            </p>
+            <DashboardGreeting period={getDayPeriodGreeting()} />
             <h1 className="text-[1.75rem] leading-tight font-semibold tracking-tight md:text-4xl">
               {monthLabel}
             </h1>

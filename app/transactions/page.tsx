@@ -1,13 +1,11 @@
 import { db } from "../_lib/prisma";
-import { DataTable } from "../_components/ui/data-table";
-import { transactionColumns } from "./_columns";
 import AddTransactionButton from "../_components/add-transaction-button";
 import AppShell from "../_components/app-shell";
 import { requireAuth } from "../_lib/auth";
 import { toTransactionDtos } from "@/app/_data/transaction-dto";
 import { canUserAddTransaction } from "../_data/can-user-add-transaction";
-import TransactionsList from "./_components/transactions-list";
 import EmptyState from "../_components/empty-state";
+import TransactionsBrowser from "./_components/transactions-browser";
 
 const TransactionsPage = async () => {
   const userId = await requireAuth();
@@ -35,12 +33,6 @@ const TransactionsPage = async () => {
             <h1 className="text-[1.75rem] leading-tight font-semibold tracking-tight md:text-4xl">
               Transações
             </h1>
-            {transactionCount > 0 ? (
-              <p className="text-sm text-muted-foreground tabular-nums">
-                {transactionCount}{" "}
-                {transactionCount === 1 ? "lançamento" : "lançamentos"}
-              </p>
-            ) : null}
           </div>
           <AddTransactionButton
             userCanAddTransaction={userCanAddTransaction}
@@ -54,14 +46,7 @@ const TransactionsPage = async () => {
             description="Adicione o primeiro lançamento para começar o histórico."
           />
         ) : (
-          <>
-            <div className="lg:hidden">
-              <TransactionsList transactions={transactions} />
-            </div>
-            <div className="hidden lg:block">
-              <DataTable columns={transactionColumns} data={transactions} />
-            </div>
-          </>
+          <TransactionsBrowser transactions={transactions} />
         )}
       </div>
     </AppShell>
