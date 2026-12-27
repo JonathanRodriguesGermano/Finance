@@ -37,7 +37,7 @@ const Navbar = () => {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-white/[0.07] bg-background/95 pt-[env(safe-area-inset-top,0px)] backdrop-blur-sm">
+    <header className="sticky top-0 z-30 border-b border-white/[0.07] bg-background/95 pt-[var(--safe-top)] backdrop-blur-sm">
       <nav className="page-gutter flex h-14 items-center justify-between md:h-16">
         <div className="flex min-w-0 items-center gap-8">
           <Link href="/" className="shrink-0" aria-label="Finance AI">

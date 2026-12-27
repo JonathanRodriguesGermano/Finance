@@ -20,7 +20,7 @@ const BottomNav = () => {
   return (
     <nav
       aria-label="Navegação principal"
-      className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.07] bg-[#0E0F11] md:hidden"
+      className="pb-safe px-safe fixed-layer fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.07] bg-[#0E0F11] md:hidden"
     >
       <ul className="grid h-[var(--bottom-nav-height)] grid-cols-3">
         {NAV_ITEMS.map((item) => {

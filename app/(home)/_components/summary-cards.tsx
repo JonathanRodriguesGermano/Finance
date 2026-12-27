@@ -52,7 +52,7 @@ const SummaryCards = ({
         />
       </section>
 
-      <div className="hide-scrollbar -mx-[var(--page-gutter)] flex snap-x snap-mandatory scroll-px-[var(--page-gutter)] gap-3 overflow-x-auto px-[var(--page-gutter)] md:mx-0 md:grid md:scroll-px-0 md:grid-cols-4 md:gap-4 md:overflow-visible md:px-0">
+      <div className="metric-carousel hide-scrollbar -mr-[var(--page-inset-right)] -ml-[var(--page-inset-left)] flex snap-x snap-mandatory scroll-pr-[var(--page-inset-right)] scroll-pl-[var(--page-inset-left)] gap-3 pr-[var(--page-inset-right)] pl-[var(--page-inset-left)] md:mx-0 md:grid md:scroll-px-0 md:grid-cols-4 md:gap-4 md:px-0">
         <SummaryCard
           icon={<PiggyBankIcon className="size-4" />}
           title="Investido"

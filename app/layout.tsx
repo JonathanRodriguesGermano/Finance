@@ -1,6 +1,6 @@
 import { ClerkProvider } from "@clerk/nextjs";
 import { dark } from "@clerk/ui/themes";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Mulish } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "sonner";
@@ -9,6 +9,15 @@ const mulish = Mulish({
   subsets: ["latin", "latin-ext"],
   variable: "--font-sans",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#09090B",
+  colorScheme: "dark",
+  interactiveWidget: "resizes-content",
+};
 
 export const metadata: Metadata = {
   title: "Finance Control",
@@ -39,7 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${mulish.variable} ${mulish.className} dark h-full antialiased`}
+      className={`${mulish.variable} ${mulish.className} dark min-h-dvh antialiased`}
     >
       <body className="flex min-h-dvh flex-col bg-background text-foreground">
         <ClerkProvider

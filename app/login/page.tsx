@@ -12,7 +12,7 @@ const LoginPage = async () => {
   }
   return (
     <div className="grid min-h-dvh md:grid-cols-2">
-      <section className="page-gutter flex min-h-dvh flex-col justify-center py-10 pt-[max(2.5rem,env(safe-area-inset-top,0px))] pb-[max(2.5rem,env(safe-area-inset-bottom,0px))] md:px-12 lg:px-16">
+      <section className="page-gutter flex min-h-dvh flex-col justify-center py-10 pt-[max(2.5rem,var(--safe-top))] pb-[max(2.5rem,var(--safe-bottom))] md:px-12 lg:px-16">
         <div className="mx-auto flex w-full max-w-md flex-col">
           <Image
             src="/logo.svg"
