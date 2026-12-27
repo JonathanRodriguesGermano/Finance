@@ -6,7 +6,8 @@ import "./globals.css";
 import { Toaster } from "sonner";
 
 const mulish = Mulish({
-  subsets: ["latin-ext"],
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-sans",
 });
 
 export const metadata: Metadata = {
@@ -36,14 +37,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${mulish.className} dark h-full antialiased`}>
-      <body className="flex min-h-full flex-col">
+    <html
+      lang="pt-BR"
+      className={`${mulish.variable} ${mulish.className} dark h-full antialiased`}
+    >
+      <body className="flex min-h-dvh flex-col bg-background text-foreground">
         <ClerkProvider
           appearance={{
             theme: dark,
           }}
         >
-          <div className="flex h-full flex-col overflow-hidden">{children}</div>
+          <div className="flex min-h-dvh flex-col">{children}</div>
         </ClerkProvider>
 
         <Toaster />
