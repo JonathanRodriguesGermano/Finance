@@ -3,62 +3,81 @@ import {
   TagIcon,
   TrendingDownIcon,
   TrendingUpIcon,
-  WalletIcon,
 } from "lucide-react";
+import AddTransactionButton from "@/app/_components/add-transaction-button";
+import { TRANSACTION_TYPE_COLORS } from "@/app/_constants/transactions";
+import { TransactionType } from "@/app/generated/prisma/browser";
+import { formatCurrency } from "@/app/_utils/currency";
 import SummaryCard from "./summary-card";
 
-interface SummaryCards {
-  month: string;
+interface SummaryCardsProps {
+  monthLabel: string;
   balance: number;
   depositsTotal: number;
   investmentsTotal: number;
   expensesTotal: number;
   otherTotal: number;
-  userId: string;
   userCanAddTransaction?: boolean;
 }
 
-const SummaryCards = async ({
+const SummaryCards = ({
+  monthLabel,
   balance,
   depositsTotal,
   expensesTotal,
   investmentsTotal,
   otherTotal,
   userCanAddTransaction,
-}: SummaryCards) => {
+}: SummaryCardsProps) => {
   return (
     <div className="space-y-6">
-      {/* PRIMEIRO CARD */}
+      <section className="space-y-4">
+        <div className="space-y-2">
+          <p className="text-sm text-muted-foreground">Saldo disponível</p>
+          <p
+            className={`text-[2.35rem] leading-none font-semibold tracking-tight tabular-nums md:text-5xl ${
+              balance < 0 ? "text-danger" : "text-foreground"
+            }`}
+          >
+            {formatCurrency(balance)}
+          </p>
+          <p className="max-w-lg text-sm text-muted-foreground">
+            Resultado de {monthLabel}: receitas menos investimentos, despesas e
+            outros.
+          </p>
+        </div>
+        <AddTransactionButton
+          userCanAddTransaction={userCanAddTransaction}
+          className="h-11 w-full md:h-9 md:w-auto"
+        />
+      </section>
 
-      <SummaryCard
-        icon={<WalletIcon size={16} />}
-        title="Saldo"
-        amount={balance}
-        size="large"
-        userCanAddTransaction={userCanAddTransaction}
-      />
-
-      {/* OUTROS CARDS */}
-      <div className="grid grid-cols-4 gap-6">
+      <div className="hide-scrollbar -mx-[var(--page-gutter)] flex snap-x snap-mandatory scroll-px-[var(--page-gutter)] gap-3 overflow-x-auto px-[var(--page-gutter)] md:mx-0 md:grid md:scroll-px-0 md:grid-cols-4 md:gap-4 md:overflow-visible md:px-0">
         <SummaryCard
-          icon={<PiggyBankIcon size={16} />}
+          icon={<PiggyBankIcon className="size-4" />}
           title="Investido"
           amount={investmentsTotal}
+          accent={TRANSACTION_TYPE_COLORS[TransactionType.INVESTMENT]}
         />
         <SummaryCard
-          icon={<TrendingUpIcon size={16} className="text-primary" />}
+          icon={<TrendingUpIcon className="size-4 text-primary" />}
           title="Receita"
           amount={depositsTotal}
+          accent={TRANSACTION_TYPE_COLORS[TransactionType.DEPOSIT]}
+          amountClassName="text-primary"
         />
         <SummaryCard
-          icon={<TrendingDownIcon size={16} className="text-red-500" />}
+          icon={<TrendingDownIcon className="size-4 text-danger" />}
           title="Despesas"
           amount={expensesTotal}
+          accent={TRANSACTION_TYPE_COLORS[TransactionType.EXPENSE]}
+          amountClassName="text-danger"
         />
         <SummaryCard
-          icon={<TagIcon size={16} />}
+          icon={<TagIcon className="size-4" />}
           title="Outros"
           amount={otherTotal}
+          accent={TRANSACTION_TYPE_COLORS[TransactionType.OTHER]}
         />
       </div>
     </div>

@@ -36,7 +36,7 @@ const TimeSelect = () => {
       onValueChange={(value) => handleMonthChange(value)}
       defaultValue={month ?? ""}
     >
-      <SelectTrigger className="w-37.5 rounded-full">
+      <SelectTrigger className="w-[9.5rem] rounded-full">
         <SelectValue placeholder="Mês" />
       </SelectTrigger>
       <SelectContent>

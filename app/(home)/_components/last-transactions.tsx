@@ -1,7 +1,9 @@
 import { Button } from "@/app/_components/ui/button";
-import { CardContent, CardHeader, CardTitle } from "@/app/_components/ui/card";
-import { ScrollArea } from "@/app/_components/ui/scroll-area";
-import { TRANSACTION_PAYMENT_METHOD_ICONS } from "@/app/_constants/transactions";
+import {
+  TRANSACTION_CATEGORY_LABELS,
+  TRANSACTION_PAYMENT_METHOD_ICONS,
+  TRANSACTION_PAYMENT_METHOD_LABELS,
+} from "@/app/_constants/transactions";
 import { formatCurrency } from "@/app/_utils/currency";
 import { TransactionType } from "@/app/generated/prisma/browser";
 import { TransactionDto } from "@/app/_data/transaction-dto";
@@ -15,12 +17,12 @@ interface LastTransactionsProps {
 const LastTransactions = ({ lastTransactions }: LastTransactionsProps) => {
   const getAmountColor = (transaction: TransactionDto) => {
     if (transaction.type === TransactionType.EXPENSE) {
-      return "text-red-500";
+      return "text-danger";
     }
     if (transaction.type === TransactionType.DEPOSIT) {
       return "text-primary";
     }
-    return "text-white";
+    return "text-foreground";
   };
   const getAmountPrefix = (transaction: TransactionDto) => {
     if (transaction.type === TransactionType.DEPOSIT) {
@@ -28,55 +30,76 @@ const LastTransactions = ({ lastTransactions }: LastTransactionsProps) => {
     }
     return "-";
   };
+
   return (
-    <ScrollArea className="rounded-md border bg-card">
-      <div className="space-y-6 py-6">
-        <CardHeader className="flex! flex-row items-center justify-between">
-          <CardTitle className="font-bold">Últimas Transações</CardTitle>
-          <Button
-            variant="outline"
-            className="rounded-full font-bold"
-            nativeButton={false}
-            render={<Link href="/transactions" />}
-          >
-            Ver mais
-          </Button>
-        </CardHeader>
-        <CardContent className="space-y-6">
+    <section className="xl:sticky xl:top-20">
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <h2 className="text-base font-semibold tracking-tight">
+          Últimas transações
+        </h2>
+        <Button
+          variant="outline"
+          className="rounded-full"
+          nativeButton={false}
+          render={<Link href="/transactions" />}
+        >
+          Ver mais
+        </Button>
+      </div>
+
+      {lastTransactions.length === 0 ? (
+        <p className="py-8 text-sm text-muted-foreground">
+          Nenhuma transação neste mês.
+        </p>
+      ) : (
+        <ul className="divide-y divide-white/[0.07] xl:max-h-[min(40rem,calc(100dvh-8.5rem))] xl:overflow-y-auto">
           {lastTransactions.map((transaction) => (
-            <div
+            <li
               key={transaction.id}
-              className="flex items-center justify-between"
+              className="flex min-h-[56px] items-center justify-between gap-3 py-3"
             >
-              <div className="flex items-center gap-3">
-                <div className="rounded-lg bg-white/10 p-3 text-white">
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white/[0.04]">
                   <Image
                     src={`/${TRANSACTION_PAYMENT_METHOD_ICONS[transaction.paymentMethod]}`}
                     height={20}
                     width={20}
-                    alt="PIX"
+                    className="h-5 w-5"
+                    alt={
+                      TRANSACTION_PAYMENT_METHOD_LABELS[
+                        transaction.paymentMethod
+                      ]
+                    }
                   />
                 </div>
-                <div>
-                  <p className="text-sm font-bold">{transaction.name}</p>
-                  <p className="text-sm text-muted-foreground">
-                    {new Date(transaction.date).toLocaleDateString("pt-BR", {
-                      day: "2-digit",
-                      month: "short",
-                      year: "numeric",
-                    })}
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-medium">
+                    {transaction.name}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    {TRANSACTION_CATEGORY_LABELS[transaction.category]}
+                    {" · "}
+                    <span className="tabular-nums">
+                      {new Date(transaction.date).toLocaleDateString("pt-BR", {
+                        day: "2-digit",
+                        month: "short",
+                        year: "numeric",
+                      })}
+                    </span>
                   </p>
                 </div>
               </div>
-              <p className={`text-sm font-bold ${getAmountColor(transaction)}`}>
+              <p
+                className={`shrink-0 text-sm font-semibold tabular-nums ${getAmountColor(transaction)}`}
+              >
                 {getAmountPrefix(transaction)}
                 {formatCurrency(transaction.amount)}
               </p>
-            </div>
+            </li>
           ))}
-        </CardContent>
-      </div>
-    </ScrollArea>
+        </ul>
+      )}
+    </section>
   );
 };
 

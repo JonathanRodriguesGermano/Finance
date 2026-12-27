@@ -1,24 +1,36 @@
-import { ReactNode } from "react";
+import { formatCurrency } from "@/app/_utils/currency";
 
 interface PercentageItemProps {
-  icon: ReactNode;
+  color: string;
   title: string;
+  amount: number;
   value: number;
 }
 
-const PercentageItem = ({ icon, title, value }: PercentageItemProps) => {
+const PercentageItem = ({
+  color,
+  title,
+  amount,
+  value,
+}: PercentageItemProps) => {
   return (
-    <div className="flex items-center justify-between">
-      {/* Icone */}
-      <div className="flex items-center gap-3">
-        <div className="rounded-lg bg-white/20 p-2">{icon}</div>
-        <p className="text-sm text-muted-foreground">{title}</p>
+    <div className="flex items-center justify-between gap-3">
+      <div className="flex min-w-0 items-center gap-3">
+        <span
+          className="size-2 shrink-0 rounded-full"
+          style={{ backgroundColor: color }}
+          aria-hidden="true"
+        />
+        <p className="truncate text-sm text-muted-foreground">{title}</p>
       </div>
-      <p className="text-sm font-bold">{value}%</p>
+      <div className="shrink-0 text-right">
+        <p className="text-sm font-medium tabular-nums">
+          {formatCurrency(amount)}
+        </p>
+        <p className="text-xs text-muted-foreground tabular-nums">{value}%</p>
+      </div>
     </div>
   );
 };
 
 export default PercentageItem;
-
-// <div className="rounded-lg bg-white bg-opacity-[3%] p-2">{icon}</div>

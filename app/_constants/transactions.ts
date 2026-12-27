@@ -40,6 +40,13 @@ export const TRANSACTION_PAYMENT_METHOD_LABELS = {
   PIX: "Pix",
 };
 
+export const TRANSACTION_TYPE_COLORS = {
+  [TransactionType.DEPOSIT]: "#55B02E",
+  [TransactionType.EXPENSE]: "#C2413A",
+  [TransactionType.INVESTMENT]: "#D4D4D8",
+  [TransactionType.OTHER]: "#B0893E",
+} as const;
+
 export const TRANSACTION_TYPE_OPTIONS = [
   {
     value: TransactionType.EXPENSE,

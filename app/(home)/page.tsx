@@ -3,6 +3,7 @@ import AppShell from "../_components/app-shell";
 import SummaryCards from "./_components/summary-cards";
 import TimeSelect from "./_components/time-select";
 import { format, isMatch } from "date-fns";
+import { ptBR } from "date-fns/locale";
 import { getUserSession, requireAuth } from "../_lib/auth";
 import TransactionsPieChart from "./_components/transactions-pie-chart";
 import { getDashboard } from "../_data/get-dashboard";
@@ -17,8 +18,29 @@ interface HomeProps {
   }>;
 }
 
+const getDayPeriodGreeting = () => {
+  const hour = new Date().getHours();
+
+  if (hour < 12) {
+    return "Bom dia";
+  }
+
+  if (hour < 18) {
+    return "Boa tarde";
+  }
+
+  return "Boa noite";
+};
+
+const getMonthLabel = (month: string) => {
+  const monthDate = new Date(new Date().getFullYear(), Number(month) - 1, 1);
+  const label = format(monthDate, "MMMM 'de' yyyy", { locale: ptBR });
+
+  return label.charAt(0).toUpperCase() + label.slice(1);
+};
+
 const Home = async ({ searchParams }: HomeProps) => {
-  const userId = await requireAuth();
+  await requireAuth();
 
   const { month } = await searchParams;
 
@@ -30,30 +52,45 @@ const Home = async ({ searchParams }: HomeProps) => {
   const dashboard = await getDashboard(month);
   const userCanAddTransaction = await canUserAddTransaction();
   const isPremium = await getUserSession();
+  const monthLabel = getMonthLabel(month);
+
   return (
     <AppShell>
-      <div className="flex h-full flex-col space-y-6 overflow-hidden p-6">
-        <div className="flex justify-between">
-          <h1 className="text-2xl font-bold">Dashboard</h1>
-        </div>
-        <div className="flex items-center gap-3">
-          <AiReportButton month={month} hasPremiumPlan={isPremium.isPremium} />
-          <TimeSelect />
-        </div>
-        <div className="grid h-full grid-cols-[2fr_1fr] gap-6 overflow-hidden">
-          <div className="flex flex-col gap-6 overflow-hidden">
-            <SummaryCards
+      <div className="page-gutter mx-auto flex w-full max-w-7xl flex-col gap-8 py-6 md:gap-10 md:py-8">
+        <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="min-w-0 space-y-1">
+            <p className="text-sm text-muted-foreground">
+              {getDayPeriodGreeting()}
+            </p>
+            <h1 className="text-[1.75rem] leading-tight font-semibold tracking-tight md:text-4xl">
+              {monthLabel}
+            </h1>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <AiReportButton
               month={month}
-              userId={userId}
-              {...dashboard}
-              userCanAddTransaction={userCanAddTransaction}
+              hasPremiumPlan={isPremium.isPremium}
             />
-            <div className="grid h-full grid-cols-3 grid-rows-1 gap-6 overflow-hidden">
-              <TransactionsPieChart {...dashboard} />
-              <ExpensesPerCategory
-                expensesPerCategory={dashboard.totalExpensePerCategory}
-              />
-            </div>
+            <TimeSelect />
+          </div>
+        </header>
+
+        <SummaryCards
+          monthLabel={monthLabel}
+          balance={dashboard.balance}
+          depositsTotal={dashboard.depositsTotal}
+          investmentsTotal={dashboard.investmentsTotal}
+          expensesTotal={dashboard.expensesTotal}
+          otherTotal={dashboard.otherTotal}
+          userCanAddTransaction={userCanAddTransaction}
+        />
+
+        <div className="grid grid-cols-1 gap-10 xl:grid-cols-[minmax(0,1.35fr)_minmax(20rem,0.75fr)] xl:items-start xl:gap-12">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-8">
+            <TransactionsPieChart {...dashboard} />
+            <ExpensesPerCategory
+              expensesPerCategory={dashboard.totalExpensePerCategory}
+            />
           </div>
           <LastTransactions lastTransactions={dashboard.lastTransactions} />
         </div>

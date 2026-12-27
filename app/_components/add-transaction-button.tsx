@@ -10,13 +10,16 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "./ui/tooltip";
+import { cn } from "cn";
 
 interface AddTransactionButtonProps {
   userCanAddTransaction?: boolean;
+  className?: string;
 }
 
 const AddTransactionButton = ({
   userCanAddTransaction,
+  className,
 }: AddTransactionButtonProps) => {
   const [dialogIsOpen, setDialogIsOpen] = useState(false);
 
@@ -26,7 +29,7 @@ const AddTransactionButton = ({
         <Tooltip>
           <TooltipTrigger asChild>
             <Button
-              className="rounded-full font-bold"
+              className={cn("rounded-full font-bold", className)}
               onClick={() => setDialogIsOpen(true)}
               disabled={!userCanAddTransaction}
             >

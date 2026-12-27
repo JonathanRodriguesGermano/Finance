@@ -1,40 +1,69 @@
-import { CardContent, CardHeader, CardTitle } from "@/app/_components/ui/card";
 import { Progress } from "@/app/_components/ui/progress";
-import { ScrollArea } from "@/app/_components/ui/scroll-area";
 import { TRANSACTION_CATEGORY_LABELS } from "@/app/_constants/transactions";
 import { TotalExpensePerCategory } from "@/app/_data/get-dashboard/types";
+import { formatCurrency } from "@/app/_utils/currency";
 
 interface ExpensesPerCategoryProps {
   expensesPerCategory: TotalExpensePerCategory[];
 }
 
+const toSafeNumber = (value: number) => (Number.isFinite(value) ? value : 0);
+
 const ExpensesPerCategory = ({
   expensesPerCategory,
 }: ExpensesPerCategoryProps) => {
-  return (
-    <ScrollArea className="col-span-2 h-full rounded-md border bg-card">
-      <div className="space-y-6 py-6">
-        <CardHeader>
-          <CardTitle className="font-bold">Gastos por Categoria</CardTitle>
-        </CardHeader>
+  const leadingAmount = expensesPerCategory.reduce(
+    (max, category) => Math.max(max, toSafeNumber(category.totalAmount)),
+    0,
+  );
 
-        <CardContent className="space-y-6">
-          {expensesPerCategory.map((category) => (
-            <div key={category.category} className="space-y-2">
-              <div className="flex w-full justify-between">
-                <p className="text-sm font-bold">
-                  {TRANSACTION_CATEGORY_LABELS[category.category]}
-                </p>
-                <p className="text-sm font-bold">
-                  {category.percentageOfTotal}%
-                </p>
+  return (
+    <section className="space-y-5">
+      <h2 className="text-base font-semibold tracking-tight">
+        Gastos por categoria
+      </h2>
+
+      {expensesPerCategory.length === 0 ? (
+        <p className="py-8 text-sm text-muted-foreground">
+          Nenhuma despesa neste mês.
+        </p>
+      ) : (
+        <div className="space-y-5">
+          {expensesPerCategory.map((category) => {
+            const amount = toSafeNumber(category.totalAmount);
+            const percentage = toSafeNumber(category.percentageOfTotal);
+            const isLeading = leadingAmount > 0 && amount === leadingAmount;
+
+            return (
+              <div key={category.category} className="space-y-2">
+                <div className="flex w-full items-baseline justify-between gap-3">
+                  <p
+                    className={`min-w-0 truncate text-sm text-foreground ${
+                      isLeading ? "font-medium" : ""
+                    }`}
+                  >
+                    {TRANSACTION_CATEGORY_LABELS[category.category]}
+                  </p>
+                  <div className="flex shrink-0 items-baseline gap-3">
+                    <p className="text-sm text-muted-foreground tabular-nums">
+                      {formatCurrency(amount)}
+                    </p>
+                    <p className="text-sm font-medium tabular-nums">
+                      {percentage}%
+                    </p>
+                  </div>
+                </div>
+                <Progress
+                  value={percentage}
+                  className="h-1 bg-white/[0.06]"
+                  indicatorClassName={isLeading ? "bg-danger" : "bg-danger/70"}
+                />
               </div>
-              <Progress value={category.percentageOfTotal} />
-            </div>
-          ))}
-        </CardContent>
-      </div>
-    </ScrollArea>
+            );
+          })}
+        </div>
+      )}
+    </section>
   );
 };
 

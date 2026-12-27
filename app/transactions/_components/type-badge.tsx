@@ -1,35 +1,44 @@
 import { Badge } from "@/app/_components/ui/badge";
+import { TRANSACTION_TYPE_COLORS } from "@/app/_constants/transactions";
 import {
   type Transaction,
   TransactionType,
 } from "@/app/generated/prisma/browser";
-import { CircleIcon } from "lucide-react";
 
 interface TransactionTypeBadgeProps {
   transaction: Pick<Transaction, "type">;
 }
 
+const TYPE_BADGE = {
+  [TransactionType.DEPOSIT]: {
+    label: "Depósito",
+    className: "bg-primary/10 text-primary",
+  },
+  [TransactionType.EXPENSE]: {
+    label: "Despesa",
+    className: "bg-danger/10 text-danger",
+  },
+  [TransactionType.INVESTMENT]: {
+    label: "Investimento",
+    className: "bg-white/[0.06] text-foreground",
+  },
+  [TransactionType.OTHER]: {
+    label: "Outros",
+    className: "bg-[#B0893E]/15 text-[#B0893E]",
+  },
+} as const;
+
 const TransactionTypeBadge = ({ transaction }: TransactionTypeBadgeProps) => {
-  if (transaction.type === TransactionType.DEPOSIT) {
-    return (
-      <Badge className="bg-muted font-bold text-primary hover:bg-muted">
-        <CircleIcon className="mr-2 fill-primary" size={10} />
-        Depósito
-      </Badge>
-    );
-  }
-  if (transaction.type === TransactionType.EXPENSE) {
-    return (
-      <Badge className="font bold bg-danger/10 text-danger">
-        <CircleIcon className="mr-2 fill-danger" size={10} />
-        Despesa
-      </Badge>
-    );
-  }
+  const badge = TYPE_BADGE[transaction.type];
+
   return (
-    <Badge className="font bold bg-white/10 text-white">
-      <CircleIcon className="mr-2 fill-white" size={10} />
-      Investimento
+    <Badge className={`${badge.className} hover:bg-transparent`}>
+      <span
+        className="size-1.5 rounded-full"
+        style={{ backgroundColor: TRANSACTION_TYPE_COLORS[transaction.type] }}
+        aria-hidden="true"
+      />
+      {badge.label}
     </Badge>
   );
 };
