@@ -3,6 +3,7 @@ import { dark } from "@clerk/ui/themes";
 import type { Metadata } from "next";
 import { Mulish } from "next/font/google";
 import "./globals.css";
+import { Toaster } from "sonner";
 
 const mulish = Mulish({
   subsets: ["latin-ext"],
@@ -44,6 +45,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           <div className="flex h-full flex-col overflow-hidden">{children}</div>
         </ClerkProvider>
+
+        <Toaster />
       </body>
     </html>
   );

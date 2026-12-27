@@ -1,13 +1,9 @@
 "use client";
 
 import { createColumnHelper } from "@tanstack/react-table";
-
 import { type DataTableFeatures } from "@/app/_components/ui/data-table-features";
-
 import { TransactionDto } from "@/app/_data/transaction-dto";
 import TransactionTypeBadge from "../_components/type-badge";
-import { Button } from "@/app/_components/ui/button";
-import { TrashIcon } from "lucide-react";
 
 export type { TransactionDto };
 
@@ -19,6 +15,7 @@ import {
   TRANSACTION_PAYMENT_METHOD_LABELS,
 } from "@/app/_constants/transactions";
 import EditTransactionButton from "../_components/edit-transaction-button";
+import DeleteTransactionButton from "../_components/delete-transaction-button";
 
 export const transactionColumns = columnHelper.columns([
   columnHelper.accessor("name", {
@@ -64,9 +61,7 @@ export const transactionColumns = columnHelper.columns([
       return (
         <div className="flex gap-2">
           <EditTransactionButton transaction={transaction} />
-          <Button variant="ghost" size="icon" className="text-muted-foreground">
-            <TrashIcon />
-          </Button>
+          <DeleteTransactionButton transactionId={transaction.id} />
         </div>
       );
     },
