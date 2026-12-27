@@ -51,7 +51,7 @@ const LastTransactions = ({ lastTransactions }: LastTransactionsProps) => {
       {lastTransactions.length === 0 ? (
         <EmptyState
           title="Nenhuma transação neste mês"
-          description="Os últimos lançamentos do mês selecionado aparecem aqui."
+          description="Adicione um lançamento para ver o movimento deste mês."
         />
       ) : (
         <ul className="divide-y divide-white/[0.07] xl:max-h-[min(40rem,calc(100dvh-8.5rem))] xl:overflow-y-auto">

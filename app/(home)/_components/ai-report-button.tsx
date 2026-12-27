@@ -57,8 +57,7 @@ const AiReportButton = ({ month, hasPremiumPlan }: AiReportButtonProps) => {
             <DialogHeader>
               <DialogTitle>Relatório IA</DialogTitle>
               <DialogDescription>
-                Use inteligência artificial para gerar um relatório com insights
-                sobre suas finanças.
+                Gere um resumo com insights sobre o mês selecionado.
               </DialogDescription>
             </DialogHeader>
             <ScrollArea className="max-h-112.5">
@@ -87,7 +86,7 @@ const AiReportButton = ({ month, hasPremiumPlan }: AiReportButtonProps) => {
             <DialogHeader>
               <DialogTitle>Relatório IA</DialogTitle>
               <DialogDescription>
-                Você precisa de um plano premium para gerar relatórios com IA.
+                Relatórios com IA fazem parte do plano Premium.
               </DialogDescription>
             </DialogHeader>
             <DialogFooter>

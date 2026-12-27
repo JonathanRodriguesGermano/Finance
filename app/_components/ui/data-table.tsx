@@ -70,7 +70,7 @@ export function DataTable<TData extends RowData>({
                 colSpan={columns.length}
                 className="h-24 px-4 text-center text-muted-foreground"
               >
-                Nenhuma transação ainda.
+                Nenhuma transação ainda
               </TableCell>
             </TableRow>
           )}

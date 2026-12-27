@@ -27,9 +27,8 @@ const LoginPage = async () => {
             Bem-vindo
           </h1>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
-            A Finance AI é uma plataforma de gestão financeira que utiliza IA
-            para monitorar suas movimentações, e oferecer insights
-            personalizados, facilitando o controle do seu orçamento.
+            Acompanhe seus gastos, receitas e investimentos. A IA lê suas
+            movimentações e aponta o que importa no seu orçamento.
           </p>
           <div className="mt-8">
             <SignInButton>

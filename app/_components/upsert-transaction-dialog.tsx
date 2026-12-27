@@ -120,9 +120,11 @@ const UpsertTransactionDialog = ({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>
-            {isUpdate ? "Atualizar" : "Criar"} transação
+            {isUpdate ? "Atualizar transação" : "Nova transação"}
           </DialogTitle>
-          <DialogDescription>Insira as informações abaixo</DialogDescription>
+          <DialogDescription>
+            Preencha os dados do lançamento.
+          </DialogDescription>
         </DialogHeader>
 
         <Form {...form}>

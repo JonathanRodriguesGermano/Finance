@@ -31,10 +31,10 @@ const DeleteTransactionButton = ({
   const handleConfirmDeleteClick = async () => {
     try {
       await deleteTransaction({ transactionId });
-      toast.success("Transação deletada com sucesso!");
+      toast.success("Transação excluída.");
     } catch (error) {
       console.error(error);
-      toast.error("Ocorreu um erro ao deletar a transação.");
+      toast.error("Não foi possível excluir a transação.");
     }
   };
   return (
@@ -53,9 +53,7 @@ const DeleteTransactionButton = ({
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>
-            Você deseja realmente deletar essa transação?
-          </AlertDialogTitle>
+          <AlertDialogTitle>Excluir esta transação?</AlertDialogTitle>
           <AlertDialogDescription>
             Essa ação não pode ser desfeita.
           </AlertDialogDescription>

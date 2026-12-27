@@ -22,7 +22,7 @@ const SubscriptionPage = async () => {
           <p className="max-w-xl text-sm text-muted-foreground">
             {hasPremiumPlan
               ? "Seu plano Premium está ativo. Você pode gerenciar a cobrança quando quiser."
-              : "Compare os planos e escolha o que acompanha o seu uso."}
+              : "Veja o que cada plano inclui."}
           </p>
         </header>
 
@@ -43,7 +43,7 @@ const SubscriptionPage = async () => {
               <li className="flex items-start gap-2 text-sm">
                 <CheckIcon className="mt-0.5 size-4 shrink-0 text-primary" />
                 <p>
-                  Apenas 10 transações por mês{" "}
+                  Até 10 transações por mês{" "}
                   <span className="text-muted-foreground tabular-nums">
                     ({currentMonthTransactions}/10)
                   </span>

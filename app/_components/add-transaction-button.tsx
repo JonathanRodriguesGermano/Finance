@@ -46,7 +46,7 @@ const AddTransactionButton = ({
           </TooltipTrigger>
           <TooltipContent>
             {!userCanAddTransaction &&
-              "Você atingiu o limite de transações. Atualize seu plano para criar transações ilimitadas."}
+              "Você chegou a 10 transações neste mês. Assine o Premium para lançar sem limite."}
           </TooltipContent>
         </Tooltip>
       </TooltipProvider>

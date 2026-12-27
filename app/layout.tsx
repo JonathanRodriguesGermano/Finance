@@ -20,9 +20,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Finance Control",
-  description:
-    "Have complete control over your spending in the palm of your hand... by Germano ",
+  title: "Finance AI",
+  description: "Acompanhe seus gastos, receitas e investimentos.",
   icons: {
     icon: "/financeLogo.svg",
   },
@@ -32,13 +31,13 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Finance Control",
+        alt: "Finance AI",
       },
     ],
-    title: "Finance Control",
-    description: "Manage your finances with ease",
+    title: "Finance AI",
+    description: "Acompanhe seus gastos, receitas e investimentos.",
     url: "https://finance-control.vercel.app",
-    siteName: "Finance Control",
+    siteName: "Finance AI",
     locale: "pt-BR",
     type: "website",
   },
