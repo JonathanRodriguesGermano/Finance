@@ -5,6 +5,7 @@ import {
 } from "@/app/_constants/transactions";
 import { TransactionDto } from "@/app/_data/transaction-dto";
 import { formatCurrency } from "@/app/_utils/currency";
+import { formatTransactionDate } from "@/app/_utils/format-date";
 import Image from "next/image";
 import DeleteTransactionButton from "./delete-transaction-button";
 import EditTransactionButton from "./edit-transaction-button";
@@ -46,11 +47,7 @@ const TransactionsList = ({ transactions }: TransactionsListProps) => {
                   {TRANSACTION_CATEGORY_LABELS[transaction.category]}
                   {" · "}
                   <span className="tabular-nums">
-                    {new Date(transaction.date).toLocaleDateString("pt-BR", {
-                      day: "2-digit",
-                      month: "short",
-                      year: "numeric",
-                    })}
+                    {formatTransactionDate(transaction.date)}
                   </span>
                 </p>
               </div>

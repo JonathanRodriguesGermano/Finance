@@ -7,8 +7,12 @@ import { createStripeCheckout } from "../_actions/create-stripe-checkout";
 import { useUser } from "@clerk/nextjs";
 import Link from "next/link";
 
-const AcquirePlanButton = () => {
-  const { user } = useUser();
+interface AcquirePlanButtonProps {
+  isPremium: boolean;
+}
+
+const AcquirePlanButton = ({ isPremium }: AcquirePlanButtonProps) => {
+  const { user, isLoaded } = useUser();
   const [isLoading, setIsLoading] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const checkoutRef = useRef<{ destroy: () => void } | null>(null);
@@ -37,18 +41,19 @@ const AcquirePlanButton = () => {
     setIsLoading(false);
   };
 
-  const hasPremiumPlan = user?.publicMetadata.subscriptionPlan == "premium";
-  if (hasPremiumPlan) {
+  if (isPremium) {
+    const portalUrl = process.env.NEXT_PUBLIC_STRIPE_CUSTOMER_PORTAL_URL ?? "";
+    const email = isLoaded ? user?.emailAddresses[0]?.emailAddress : undefined;
+    const href = email
+      ? `${portalUrl}?prefilled_email=${encodeURIComponent(email)}`
+      : portalUrl;
+
     return (
       <Button
         className="h-11 w-full rounded-full font-bold md:h-9"
         variant="outline"
         nativeButton={false}
-        render={
-          <Link
-            href={`${process.env.NEXT_PUBLIC_STRIPE_CUSTOMER_PORTAL_URL as string}?prefilled_email=${user.emailAddresses[0].emailAddress}`}
-          />
-        }
+        render={<Link href={href} />}
       >
         Gerenciar plano
       </Button>

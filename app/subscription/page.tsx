@@ -88,7 +88,7 @@ const SubscriptionPage = async () => {
               </li>
             </ul>
             <div className="mt-8">
-              <AcquirePlanButton />
+              <AcquirePlanButton isPremium={hasPremiumPlan} />
             </div>
           </article>
         </div>

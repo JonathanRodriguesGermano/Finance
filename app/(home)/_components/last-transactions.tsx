@@ -5,6 +5,7 @@ import {
   TRANSACTION_PAYMENT_METHOD_LABELS,
 } from "@/app/_constants/transactions";
 import { formatCurrency } from "@/app/_utils/currency";
+import { formatTransactionDate } from "@/app/_utils/format-date";
 import { TransactionType } from "@/app/generated/prisma/browser";
 import { TransactionDto } from "@/app/_data/transaction-dto";
 import Image from "next/image";
@@ -82,11 +83,7 @@ const LastTransactions = ({ lastTransactions }: LastTransactionsProps) => {
                     {TRANSACTION_CATEGORY_LABELS[transaction.category]}
                     {" · "}
                     <span className="tabular-nums">
-                      {new Date(transaction.date).toLocaleDateString("pt-BR", {
-                        day: "2-digit",
-                        month: "short",
-                        year: "numeric",
-                      })}
+                      {formatTransactionDate(transaction.date)}
                     </span>
                   </p>
                 </div>

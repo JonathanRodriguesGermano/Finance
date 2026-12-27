@@ -14,6 +14,7 @@ import {
   TRANSACTION_PAYMENT_METHOD_LABELS,
 } from "@/app/_constants/transactions";
 import { formatCurrency } from "@/app/_utils/currency";
+import { formatTransactionDate } from "@/app/_utils/format-date";
 import EditTransactionButton from "../_components/edit-transaction-button";
 import DeleteTransactionButton from "../_components/delete-transaction-button";
 import {
@@ -54,11 +55,7 @@ export const transactionColumns = columnHelper.columns([
     header: "Data",
     cell: ({ row: { original: transaction } }) => (
       <span className="text-muted-foreground tabular-nums">
-        {new Date(transaction.date).toLocaleDateString("pt-BR", {
-          day: "2-digit",
-          month: "short",
-          year: "numeric",
-        })}
+        {formatTransactionDate(transaction.date)}
       </span>
     ),
   }),
