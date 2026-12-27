@@ -24,7 +24,7 @@ const TransactionsList = ({ transactions }: TransactionsListProps) => {
       {transactions.map((transaction) => (
         <li
           key={transaction.id}
-          className="flex min-h-[72px] items-start gap-3 py-4"
+          className="flex min-h-[72px] items-start gap-3 py-4 transition-colors hover:bg-white/[0.03]"
         >
           <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white/[0.04]">
             <Image
@@ -71,6 +71,7 @@ const TransactionsList = ({ transactions }: TransactionsListProps) => {
                 />
                 <DeleteTransactionButton
                   transactionId={transaction.id}
+                  transactionName={transaction.name}
                   className="size-10"
                 />
               </div>

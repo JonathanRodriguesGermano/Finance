@@ -33,7 +33,7 @@ const LoginPage = async () => {
           </p>
           <div className="mt-8">
             <SignInButton>
-              <Button className="h-11 w-full rounded-full font-bold md:h-10">
+              <Button className="h-11 w-full rounded-full font-bold active:opacity-90 md:h-10">
                 <LogInIcon />
                 Fazer login ou criar conta
               </Button>

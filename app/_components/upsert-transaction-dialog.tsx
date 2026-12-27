@@ -31,6 +31,7 @@ import {
   TRANSACTION_TYPE_OPTIONS,
 } from "../_constants/transactions";
 import { DatePicker } from "./ui/date-picker";
+import { Loader2Icon } from "lucide-react";
 import { z } from "zod";
 import {
   TransactionType,
@@ -104,6 +105,7 @@ const UpsertTransactionDialog = ({
   };
 
   const isUpdate = Boolean(transactionId);
+  const isSubmitting = form.formState.isSubmitting;
 
   return (
     <Dialog
@@ -124,7 +126,7 @@ const UpsertTransactionDialog = ({
         </DialogHeader>
 
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
             <FormField
               control={form.control}
               name="name"
@@ -252,10 +254,24 @@ const UpsertTransactionDialog = ({
               )}
             />
             <DialogFooter>
-              <DialogClose render={<Button type="button" variant="outline" />}>
+              <DialogClose
+                render={
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="h-11 sm:h-8"
+                    disabled={isSubmitting}
+                  />
+                }
+              >
                 Cancelar
               </DialogClose>
-              <Button type="submit">
+              <Button
+                type="submit"
+                className="h-11 sm:h-8"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? <Loader2Icon className="animate-spin" /> : null}
                 {isUpdate ? "Atualizar" : "Adicionar"}
               </Button>
             </DialogFooter>

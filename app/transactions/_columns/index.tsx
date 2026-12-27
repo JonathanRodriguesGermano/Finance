@@ -80,7 +80,10 @@ export const transactionColumns = columnHelper.columns([
       return (
         <div className="flex justify-end gap-1">
           <EditTransactionButton transaction={transaction} />
-          <DeleteTransactionButton transactionId={transaction.id} />
+          <DeleteTransactionButton
+            transactionId={transaction.id}
+            transactionName={transaction.name}
+          />
         </div>
       );
     },

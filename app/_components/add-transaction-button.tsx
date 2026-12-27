@@ -28,14 +28,21 @@ const AddTransactionButton = ({
       <TooltipProvider>
         <Tooltip>
           <TooltipTrigger asChild>
-            <Button
-              className={cn("rounded-full font-bold", className)}
-              onClick={() => setDialogIsOpen(true)}
-              disabled={!userCanAddTransaction}
+            <span
+              className={cn(
+                "inline-flex",
+                className?.includes("w-full") && "w-full md:w-auto",
+              )}
             >
-              Adicionar transação
-              <ArrowDownUpIcon />
-            </Button>
+              <Button
+                className={cn("rounded-full font-bold", className)}
+                onClick={() => setDialogIsOpen(true)}
+                disabled={!userCanAddTransaction}
+              >
+                Adicionar transação
+                <ArrowDownUpIcon />
+              </Button>
+            </span>
           </TooltipTrigger>
           <TooltipContent>
             {!userCanAddTransaction &&

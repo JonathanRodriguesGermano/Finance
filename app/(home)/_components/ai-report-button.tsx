@@ -51,7 +51,7 @@ const AiReportButton = ({ month, hasPremiumPlan }: AiReportButtonProps) => {
         Relatório IA
         <BotIcon />
       </DialogTrigger>
-      <DialogContent className="max-w-125 sm:max-w-150 md:max-w-175 lg:max-w-200 xl:max-w-225">
+      <DialogContent className="sm:max-w-xl md:max-w-2xl lg:max-w-3xl">
         {hasPremiumPlan ? (
           <>
             <DialogHeader>
@@ -67,10 +67,13 @@ const AiReportButton = ({ month, hasPremiumPlan }: AiReportButtonProps) => {
               </div>
             </ScrollArea>
             <DialogFooter>
-              <DialogClose render={<Button variant="ghost" />}>
+              <DialogClose
+                render={<Button variant="ghost" className="h-11 sm:h-8" />}
+              >
                 Cancelar
               </DialogClose>
               <Button
+                className="h-11 sm:h-8"
                 onClick={handleGenerateReportClick}
                 disabled={reportIsLoading}
               >
@@ -88,10 +91,15 @@ const AiReportButton = ({ month, hasPremiumPlan }: AiReportButtonProps) => {
               </DialogDescription>
             </DialogHeader>
             <DialogFooter>
-              <DialogClose render={<Button variant="ghost" />}>
+              <DialogClose
+                render={<Button variant="ghost" className="h-11 sm:h-8" />}
+              >
                 Cancelar
               </DialogClose>
-              <Button render={<Link href="/subscription" />}>
+              <Button
+                className="h-11 sm:h-8"
+                render={<Link href="/subscription" />}
+              >
                 Assinar plano premium
               </Button>
             </DialogFooter>

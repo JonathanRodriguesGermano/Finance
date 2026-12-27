@@ -31,7 +31,8 @@ const BottomNav = () => {
             <li key={item.href}>
               <Link
                 href={item.href}
-                className={`flex h-full min-h-11 flex-col items-center justify-center gap-1 text-[11px] transition-colors ${
+                aria-current={isActive ? "page" : undefined}
+                className={`flex h-full min-h-11 flex-col items-center justify-center gap-1 text-[11px] transition-colors active:opacity-80 ${
                   isActive
                     ? "text-primary"
                     : "text-muted-foreground hover:text-foreground"

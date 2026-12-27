@@ -59,7 +59,8 @@ const Navbar = () => {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`rounded-full px-3 py-1.5 text-sm transition-colors ${
+                  aria-current={isActive ? "page" : undefined}
+                  className={`rounded-full px-3 py-1.5 text-sm transition-colors active:opacity-80 ${
                     isActive
                       ? "bg-primary/10 font-semibold text-primary"
                       : "text-muted-foreground hover:bg-white/[0.04] hover:text-foreground"

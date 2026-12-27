@@ -8,6 +8,7 @@ import { TRANSACTION_TYPE_COLORS } from "@/app/_constants/transactions";
 import { TransactionType } from "@/app/generated/prisma/browser";
 import { TransactionPercentagePerType } from "@/app/_data/get-dashboard/types";
 import { formatCurrency } from "@/app/_utils/currency";
+import EmptyState from "@/app/_components/empty-state";
 import PercentageItem from "./percentage-item";
 
 const chartConfig = {
@@ -149,9 +150,10 @@ const TransactionsPieChart = ({
           </div>
         </div>
       ) : (
-        <p className="py-10 text-sm text-muted-foreground">
-          Sem movimentações para distribuir neste mês.
-        </p>
+        <EmptyState
+          title="Sem movimentações neste mês"
+          description="Quando houver lançamentos, a distribuição aparece aqui."
+        />
       )}
 
       <div className="space-y-3">

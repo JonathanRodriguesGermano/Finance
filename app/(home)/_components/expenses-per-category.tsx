@@ -2,6 +2,7 @@ import { Progress } from "@/app/_components/ui/progress";
 import { TRANSACTION_CATEGORY_LABELS } from "@/app/_constants/transactions";
 import { TotalExpensePerCategory } from "@/app/_data/get-dashboard/types";
 import { formatCurrency } from "@/app/_utils/currency";
+import EmptyState from "@/app/_components/empty-state";
 
 interface ExpensesPerCategoryProps {
   expensesPerCategory: TotalExpensePerCategory[];
@@ -24,9 +25,10 @@ const ExpensesPerCategory = ({
       </h2>
 
       {expensesPerCategory.length === 0 ? (
-        <p className="py-8 text-sm text-muted-foreground">
-          Nenhuma despesa neste mês.
-        </p>
+        <EmptyState
+          title="Nenhuma despesa neste mês"
+          description="As categorias aparecem assim que houver gastos lançados."
+        />
       ) : (
         <div className="space-y-5">
           {expensesPerCategory.map((category) => {

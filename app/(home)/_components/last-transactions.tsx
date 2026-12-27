@@ -9,6 +9,7 @@ import { TransactionType } from "@/app/generated/prisma/browser";
 import { TransactionDto } from "@/app/_data/transaction-dto";
 import Image from "next/image";
 import Link from "next/link";
+import EmptyState from "@/app/_components/empty-state";
 
 interface LastTransactionsProps {
   lastTransactions: TransactionDto[];
@@ -48,15 +49,16 @@ const LastTransactions = ({ lastTransactions }: LastTransactionsProps) => {
       </div>
 
       {lastTransactions.length === 0 ? (
-        <p className="py-8 text-sm text-muted-foreground">
-          Nenhuma transação neste mês.
-        </p>
+        <EmptyState
+          title="Nenhuma transação neste mês"
+          description="Os últimos lançamentos do mês selecionado aparecem aqui."
+        />
       ) : (
         <ul className="divide-y divide-white/[0.07] xl:max-h-[min(40rem,calc(100dvh-8.5rem))] xl:overflow-y-auto">
           {lastTransactions.map((transaction) => (
             <li
               key={transaction.id}
-              className="flex min-h-[56px] items-center justify-between gap-3 py-3"
+              className="flex min-h-[56px] items-center justify-between gap-3 py-3 transition-colors hover:bg-white/[0.03]"
             >
               <div className="flex min-w-0 items-center gap-3">
                 <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white/[0.04]">

@@ -7,6 +7,7 @@ import { requireAuth } from "../_lib/auth";
 import { toTransactionDtos } from "@/app/_data/transaction-dto";
 import { canUserAddTransaction } from "../_data/can-user-add-transaction";
 import TransactionsList from "./_components/transactions-list";
+import EmptyState from "../_components/empty-state";
 
 const TransactionsPage = async () => {
   const userId = await requireAuth();
@@ -48,12 +49,10 @@ const TransactionsPage = async () => {
         </header>
 
         {transactionCount === 0 ? (
-          <section className="py-12">
-            <p className="text-base font-medium">Nenhuma transação ainda</p>
-            <p className="mt-2 max-w-md text-sm text-muted-foreground">
-              Adicione o primeiro lançamento para começar o histórico.
-            </p>
-          </section>
+          <EmptyState
+            title="Nenhuma transação ainda"
+            description="Adicione o primeiro lançamento para começar o histórico."
+          />
         ) : (
           <>
             <div className="lg:hidden">

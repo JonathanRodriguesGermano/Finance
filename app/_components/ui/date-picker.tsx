@@ -21,7 +21,7 @@ export const DatePicker = ({ value, onChange }: DatePickerProps) => {
         <Button
           variant={"outline"}
           className={cn(
-            "w-full justify-start text-left font-normal",
+            "h-11 w-full justify-start text-left text-base font-normal md:h-9 md:text-sm",
             !value && "text-muted-foreground",
           )}
         >

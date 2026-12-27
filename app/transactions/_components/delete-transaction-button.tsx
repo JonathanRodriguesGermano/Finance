@@ -19,11 +19,13 @@ import { toast } from "sonner";
 
 interface DeleteTransactionButtonProps {
   transactionId: string;
+  transactionName?: string;
   className?: string;
 }
 
 const DeleteTransactionButton = ({
   transactionId,
+  transactionName,
   className,
 }: DeleteTransactionButtonProps) => {
   const handleConfirmDeleteClick = async () => {
@@ -42,7 +44,9 @@ const DeleteTransactionButton = ({
           variant="ghost"
           size="icon"
           className={cn("text-muted-foreground", className)}
-          aria-label="Excluir transação"
+          aria-label={
+            transactionName ? `Excluir ${transactionName}` : "Excluir transação"
+          }
         >
           <TrashIcon />
         </Button>
@@ -57,9 +61,15 @@ const DeleteTransactionButton = ({
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancelar</AlertDialogCancel>
-          <AlertDialogAction onClick={handleConfirmDeleteClick}>
-            Continuar
+          <AlertDialogCancel className="h-11 sm:h-8">
+            Cancelar
+          </AlertDialogCancel>
+          <AlertDialogAction
+            className="h-11 sm:h-8"
+            variant="destructive"
+            onClick={handleConfirmDeleteClick}
+          >
+            Excluir
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
