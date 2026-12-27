@@ -40,19 +40,24 @@ const AcquirePlanButton = () => {
   const hasPremiumPlan = user?.publicMetadata.subscriptionPlan == "premium";
   if (hasPremiumPlan) {
     return (
-      <Button className="w-full rounded-full font-bold" variant="link">
-        <Link
-          href={`${process.env.NEXT_PUBLIC_STRIPE_CUSTOMER_PORTAL_URL as string}?prefilled_email=${user.emailAddresses[0].emailAddress}`}
-        >
-          Gerenciar plano
-        </Link>
+      <Button
+        className="h-11 w-full rounded-full font-bold md:h-9"
+        variant="outline"
+        nativeButton={false}
+        render={
+          <Link
+            href={`${process.env.NEXT_PUBLIC_STRIPE_CUSTOMER_PORTAL_URL as string}?prefilled_email=${user.emailAddresses[0].emailAddress}`}
+          />
+        }
+      >
+        Gerenciar plano
       </Button>
     );
   }
   return (
     <div className="space-y-4">
       <Button
-        className="w-full rounded-full font-bold"
+        className="h-11 w-full rounded-full font-bold md:h-9"
         onClick={handleAcquirePlanClick}
         disabled={isLoading}
       >
