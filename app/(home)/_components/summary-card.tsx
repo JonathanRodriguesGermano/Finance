@@ -1,5 +1,6 @@
 import { formatCurrency } from "@/app/_utils/currency";
 import { ReactNode } from "react";
+import MonthChange from "./month-change";
 
 interface SummaryCardProps {
   icon: ReactNode;
@@ -7,6 +8,8 @@ interface SummaryCardProps {
   amount: number;
   accent: string;
   amountClassName?: string;
+  changePercent?: number | null;
+  invertTrend?: boolean;
 }
 
 const SummaryCard = ({
@@ -15,6 +18,8 @@ const SummaryCard = ({
   amount,
   accent,
   amountClassName,
+  changePercent,
+  invertTrend,
 }: SummaryCardProps) => {
   return (
     <article className="surface min-w-[160px] shrink-0 snap-start rounded-xl p-4 md:min-w-0">
@@ -34,6 +39,14 @@ const SummaryCard = ({
       >
         {formatCurrency(amount)}
       </p>
+      {changePercent !== undefined ? (
+        <div className="mt-1">
+          <MonthChange
+            changePercent={changePercent}
+            invertTrend={invertTrend}
+          />
+        </div>
+      ) : null}
     </article>
   );
 };

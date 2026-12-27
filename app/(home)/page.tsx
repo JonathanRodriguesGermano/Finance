@@ -91,6 +91,10 @@ const Home = async ({ searchParams }: HomeProps) => {
           investmentsTotal={dashboard.investmentsTotal}
           expensesTotal={dashboard.expensesTotal}
           otherTotal={dashboard.otherTotal}
+          balanceChangePercent={dashboard.balanceChangePercent}
+          depositsChangePercent={dashboard.depositsChangePercent}
+          investmentsChangePercent={dashboard.investmentsChangePercent}
+          expensesChangePercent={dashboard.expensesChangePercent}
           userCanAddTransaction={userCanAddTransaction}
         />
 

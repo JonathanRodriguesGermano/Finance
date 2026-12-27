@@ -8,6 +8,7 @@ import AddTransactionButton from "@/app/_components/add-transaction-button";
 import { TRANSACTION_TYPE_COLORS } from "@/app/_constants/transactions";
 import { TransactionType } from "@/app/generated/prisma/browser";
 import { formatCurrency } from "@/app/_utils/currency";
+import MonthChange from "./month-change";
 import SummaryCard from "./summary-card";
 
 interface SummaryCardsProps {
@@ -17,6 +18,10 @@ interface SummaryCardsProps {
   investmentsTotal: number;
   expensesTotal: number;
   otherTotal: number;
+  balanceChangePercent: number | null;
+  depositsChangePercent: number | null;
+  investmentsChangePercent: number | null;
+  expensesChangePercent: number | null;
   userCanAddTransaction?: boolean;
 }
 
@@ -27,6 +32,10 @@ const SummaryCards = ({
   expensesTotal,
   investmentsTotal,
   otherTotal,
+  balanceChangePercent,
+  depositsChangePercent,
+  investmentsChangePercent,
+  expensesChangePercent,
   userCanAddTransaction,
 }: SummaryCardsProps) => {
   return (
@@ -41,6 +50,7 @@ const SummaryCards = ({
           >
             {formatCurrency(balance)}
           </p>
+          <MonthChange changePercent={balanceChangePercent} />
           <p className="max-w-lg text-sm text-muted-foreground">
             Resultado de {monthLabel}: receitas menos investimentos, despesas e
             outros.
@@ -58,6 +68,7 @@ const SummaryCards = ({
           title="Investido"
           amount={investmentsTotal}
           accent={TRANSACTION_TYPE_COLORS[TransactionType.INVESTMENT]}
+          changePercent={investmentsChangePercent}
         />
         <SummaryCard
           icon={<TrendingUpIcon className="size-4 text-primary" />}
@@ -65,6 +76,7 @@ const SummaryCards = ({
           amount={depositsTotal}
           accent={TRANSACTION_TYPE_COLORS[TransactionType.DEPOSIT]}
           amountClassName="text-primary"
+          changePercent={depositsChangePercent}
         />
         <SummaryCard
           icon={<TrendingDownIcon className="size-4 text-danger" />}
@@ -72,6 +84,8 @@ const SummaryCards = ({
           amount={expensesTotal}
           accent={TRANSACTION_TYPE_COLORS[TransactionType.EXPENSE]}
           amountClassName="text-danger"
+          changePercent={expensesChangePercent}
+          invertTrend
         />
         <SummaryCard
           icon={<TagIcon className="size-4" />}
