@@ -20,6 +20,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://finance-livid-theta.vercel.app"),
   title: "Finance AI",
   description: "Acompanhe seus gastos, receitas e investimentos.",
   icons: {
@@ -28,18 +29,24 @@ export const metadata: Metadata = {
   openGraph: {
     images: [
       {
-        url: "/og-image.png",
+        url: "/capa/capa-link.jpeg",
         width: 1200,
         height: 630,
-        alt: "Finance AI",
+        alt: "Finance AI — Suas finanças, sem ruído.",
       },
     ],
     title: "Finance AI",
     description: "Acompanhe seus gastos, receitas e investimentos.",
     url: "https://finance-livid-theta.vercel.app",
     siteName: "Finance AI",
-    locale: "pt-BR",
+    locale: "pt_BR",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Finance AI",
+    description: "Acompanhe seus gastos, receitas e investimentos.",
+    images: ["/capa/capa-link.jpeg"],
   },
 };
 
