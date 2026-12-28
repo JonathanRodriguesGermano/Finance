@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     ],
     title: "Finance AI",
     description: "Acompanhe seus gastos, receitas e investimentos.",
-    url: "https://finance-control.vercel.app",
+    url: "https://finance-livid-theta.vercel.app",
     siteName: "Finance AI",
     locale: "pt-BR",
     type: "website",
